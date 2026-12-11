@@ -573,7 +573,7 @@ class Anilist:
                     f"AniList entry to {new_status}"
                 )
 
-                self.__update_episode_incremental(series, watched_episode_count, anilist_episodes_watched, new_status, plex_rating)
+                self.__update_episode_incremental(series, anilist_total_episodes, anilist_episodes_watched, new_status, plex_rating)
                 return
             elif (
                 watched_episode_count > anilist_episodes_watched
