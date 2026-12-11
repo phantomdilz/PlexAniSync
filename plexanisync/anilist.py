@@ -566,13 +566,14 @@ class Anilist:
                 and anilist_media_status == "FINISHED"
             ):
                 # series completed watched
+                new_status = status if status == "REPEATING" else "CURRENT"
                 logger.warning(
                     f"Plex episode watch count [{watched_episode_count}] was higher than the "
                     f"one on AniList total episodes for that series [{anilist_total_episodes}] | updating "
-                    "AniList entry to completed"
+                    f"AniList entry to {new_status}"
                 )
 
-                self.__update_episode_incremental(series, watched_episode_count, anilist_episodes_watched, "COMPLETED", plex_rating)
+                self.__update_episode_incremental(series, anilist_total_episodes, anilist_episodes_watched, new_status, plex_rating)
                 return
             elif (
                 watched_episode_count > anilist_episodes_watched
